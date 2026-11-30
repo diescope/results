@@ -1,0 +1,2 @@
+runs/** -text
+tests/fixture/** -text
