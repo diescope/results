@@ -2,6 +2,8 @@
 
 Measurement runs from [diescope](https://crates.io/crates/diescope). Each pull request adds one or more runs.
 
+To run a published workload on your own GPU, [workloads/](workloads/) has its program and pins.
+
 ## Submit a run
 
 1. Run `diescope run --report out -- <command>`.
