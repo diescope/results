@@ -221,11 +221,51 @@ const readdressed = (change) =>
 test("a command that is no list of strings does not break the check", async () => {
   const dir = readdressed((r) => ({ ...r, command: [{ toString: 1 }] }));
 
-  assert.deepEqual(await runProblems(dir, OK), []);
+  assert.deepEqual((await runProblems(dir, OK)).filter((p) => p.rule !== 7), []);
 });
 
 test("a signal that is no number is refused, not thrown on", async () => {
   const dir = readdressed((r) => ({ ...r, killed_by_signal: { toString: 1 } }));
 
   assert(rules(await runProblems(dir, OK)).has(4));
+});
+
+test("rule 7 names a missing field", async () => {
+  const dir = run((d) => editReport(d, (r) => { delete r.results.units; return r; }));
+  const p = (await runProblems(dir, OK)).filter((x) => x.rule === 7);
+
+  assert.equal(p.length, 1);
+  assert.match(p[0].message, /^report\.json's results\.units is missing/);
+});
+
+test("rule 7 names a wrong type, inside arrays too", async () => {
+  const dir = run((d) => editReport(d, (r) => { r.command = "sleep 3"; r.results.units[0].pct = "0"; return r; }));
+  const messages = (await runProblems(dir, OK)).filter((x) => x.rule === 7).map((x) => x.message);
+
+  assert.ok(messages.some((m) => m.startsWith("report.json's command is a string")));
+  assert.ok(messages.some((m) => m.startsWith("report.json's results.units[0].pct is a string")));
+});
+
+// What diescope writes when no chip sample was usable: every summary field null, arrays included,
+// and GPU-Util over no chip-sampled time.
+const NO_CHIP_SAMPLES = {
+  gpu_util_pct: null, gpu_util_coverage: 0, die_util_pct: null, compute_util_pct: null, memory_util_pct: null,
+  engine_util_pct: null, limiting_unit: null, limiting_class: null, gap_points: null, chip_coverage: null,
+  units: null, diagnostics: null, rates: null,
+};
+
+test("rule 4 refuses a run with no chip samples; rule 7 accepts the shape as the tool writes it", async () => {
+  const dir = run((d) => editReport(d, (r) => ({ ...r, results: { ...r.results, ...NO_CHIP_SAMPLES } })));
+  const problems = await runProblems(dir, OK);
+
+  assert.deepEqual(problems.filter((x) => x.rule === 7), []);
+  assert.deepEqual(problems.filter((x) => x.rule === 4).map((x) => x.message), [
+    "the chip counters took no usable sample, so the run has no DIE-Util or GPU-Util to publish; the command must run long enough for the counters to sample, and if the run's notes say the counters stopped, fix that first. Then record the run again with `diescope run --report`.",
+  ]);
+});
+
+test("rule 7 is skipped when report.json isn't JSON", async () => {
+  const dir = run((d) => writeFileSync(join(d, "report.json"), "{"));
+
+  assert.ok(!rules(await runProblems(dir, OK)).has(7));
 });

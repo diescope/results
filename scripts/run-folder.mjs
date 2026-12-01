@@ -23,6 +23,62 @@ const PUBLIC_DETAIL = [
   [/\b(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}\b(?!\.\d)/, "an IP address"],
 ];
 
+// The fields the site reads, with their types, null where diescope can write null. A site change
+// that reads a new field adds it here first, and in the site's copy (src/lib/report-shape.mjs).
+
+// orNull marks an array the tool writes from an Option, so it may be null; a scalar's "?" says the same.
+const NULLABLE = Symbol("nullable");
+const orNull = (shape) => ({ [NULLABLE]: shape });
+
+export const REPORT_SHAPE = {
+  diescope: { version: "string" },
+  created_unix_s: "number",
+  elapsed_s: "number",
+  command: ["string"],
+  gpu: { index: "number", name: "string", chip: "string", architecture: "string?", driver: "string?" },
+  measurement: { chip_source: "string", interval_ms: "number", gpu_util_source: "string", gpu_util_note: "string?" },
+  results: {
+    gpu_util_pct: "number?", die_util_pct: "number?", compute_util_pct: "number?",
+    memory_util_pct: "number?", engine_util_pct: "number?", gap_points: "number?",
+    chip_coverage: "number?", gpu_util_coverage: "number",
+    die_util_algorithm: "string", limiting_unit: "string?",
+    units: orNull([{ key: "string", name: "string", class: "string", pct: "number?", available: "number", meaning: "string?", note: "string?" }]),
+    diagnostics: orNull([{ key: "string", name: "string", pct: "number?", definition: "string?" }]),
+  },
+  notes: ["string"],
+};
+
+const kindOf = (v) => (v === null ? "null" : Array.isArray(v) ? "an array" : typeof v === "object" ? "an object" : `a ${typeof v}`);
+
+const mustBe = (shape) =>
+  shape[NULLABLE]
+    ? `${mustBe(shape[NULLABLE])} or null`
+    : typeof shape === "string"
+      ? shape.endsWith("?") ? `a ${shape.slice(0, -1)} or null` : `a ${shape}`
+      : Array.isArray(shape) ? "an array" : "an object";
+
+function conforms(shape, v) {
+  if (shape[NULLABLE]) return v === null || conforms(shape[NULLABLE], v);
+  if (typeof shape === "string") return v === null ? shape.endsWith("?") : typeof v === shape.replace("?", "");
+  if (Array.isArray(shape)) return Array.isArray(v);
+
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
+export function shapeProblems(report, shape = REPORT_SHAPE, path = "") {
+  if (!conforms(shape, report)) {
+    const subject = path ? `report.json's ${path}` : "report.json";
+
+    return [`${subject} is ${report === undefined ? "missing" : kindOf(report)}; it must be ${mustBe(shape)}. Record the run again with \`diescope run --report\` and don't edit report.json.`];
+  }
+
+  if (shape[NULLABLE]) return report === null ? [] : shapeProblems(report, shape[NULLABLE], path);
+  if (typeof shape === "string") return [];
+  if (Array.isArray(shape)) return report.flatMap((v, i) => shapeProblems(v, shape[0], `${path}[${i}]`));
+
+  return Object.entries(shape).flatMap(([key, sub]) => shapeProblems(report[key], sub, path ? `${path}.${key}` : key));
+}
+
 const problem = (path, rule, message) => ({ path, rule, message });
 
 export const address = (bytes) => createHash("sha256").update(bytes).digest("hex").slice(0, 12);
@@ -138,6 +194,8 @@ function exitFaults({ command, killed_by_signal: killed, stopped_by_signal: stop
   ];
 }
 
+const NO_CHIP_SAMPLE_MESSAGE = "the chip counters took no usable sample, so the run has no DIE-Util or GPU-Util to publish; the command must run long enough for the counters to sample, and if the run's notes say the counters stopped, fix that first. Then record the run again with `diescope run --report`.";
+
 async function reportProblems(text, path, { isPublished, floor }) {
   let report;
 
@@ -156,12 +214,13 @@ async function reportProblems(text, path, { isPublished, floor }) {
     ...(report?.schema === 1 ? [] : [`report.json ${report?.schema === undefined ? "has no schema" : `has schema ${JSON.stringify(report.schema)}`}; only schema 1 is accepted. Don't edit the number, since the folder name is the file's hash and it must be as diescope wrote it: record the run again with \`diescope run --report\` from a diescope that writes schema 1.`]),
     ...(versionProblem ? [versionProblem] : []),
     ...exitFaults(report ?? {}),
-  ].map((m) => problem(path, 4, m));
+    ...(report?.results?.chip_coverage === null ? [NO_CHIP_SAMPLE_MESSAGE] : []),
+  ].map((m) => problem(path, 4, m)).concat(shapeProblems(report).map((m) => problem(path, 7, m)));
 }
 
 const publicDetailProblems = (text, path) =>
   PUBLIC_DETAIL.filter(([re]) => re.test(text)).map(([, what]) =>
-    problem(path, 6, `report.json contains ${what}; remove it before submitting.`),
+    problem(path, 6, `report.json contains ${what}; record the run again with a command that doesn't contain it.`),
   );
 
 export async function runProblems(dir, { isPublished, floor = "0.5.0", maxBytes = 52428800 }) {
