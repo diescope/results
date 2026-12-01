@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "diescope": {
+    "version": "0.5.0"
+  },
+  "created_unix_s": 1796094182,
+  "command": [
+    "python",
+    "main.py",
+    "--epochs",
+    "3"
+  ],
+  "exit_code": 0,
+  "killed_by_signal": null,
+  "stopped_by_signal": null,
+  "elapsed_s": 30.083763179,
+  "gpu": {
+    "index": 0,
+    "name": "NVIDIA RTX A5500",
+    "pci_bus_id": "00000000:00:10.0",
+    "driver": "580.196.11",
+    "architecture": "Ampere",
+    "compute_capability": "8.6",
+    "chip": "GA102",
+    "unit_table": "Ampere"
+  },
+  "measurement": {
+    "chip_source": "cupti-pm",
+    "interval_ms": 10,
+    "interval_ms_measured": null,
+    "gpu_util_source": "nvml-samples",
+    "gpu_util_note": null
+  },
+  "results": {
+    "die_util_algorithm": "max-compute-memory",
+    "gpu_util_pct": 11.077409265753465,
+    "gpu_util_coverage": 1.0,
+    "die_util_pct": 5.564828194242814,
+    "compute_util_pct": 1.2878033997529308,
+    "memory_util_pct": 5.564828194242814,
+    "engine_util_pct": 0.0,
+    "limiting_unit": "DRAM",
+    "limiting_class": "memory",
+    "gap_points": 5.512581071510651,
+    "chip_coverage": 0.9902439868890845,
+    "units": [
+      {
+        "key": "tensor",
+        "name": "Tensor",
+        "class": "compute",
+        "meaning": "The unit that runs matrix multiply-accumulate instructions: the Tensor Cores.",
+        "pct": 0.8588795987551714,
+        "available": 1.0,
+        "recipe": {
+          "metric": "sm__pipe_tensor_cycles_active_realtime.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "fp32",
+        "name": "FP32",
+        "class": "compute",
+        "meaning": "The pipe that runs 32-bit floating-point math. A unit's note says what else shares it.",
+        "pct": 0.5534442959672201,
+        "available": 1.0,
+        "recipe": {
+          "mean_of": [
+            "sm__inst_executed_pipe_fmaheavy_realtime.avg.pct_of_peak_sustained_elapsed",
+            "sm__inst_executed_pipe_fmalite_realtime.avg.pct_of_peak_sustained_elapsed"
+          ]
+        },
+        "note": "FP32: the FMA pipe (FP32, fp16, integer multiply-add), the mean of its two halves' instructions issued, each as a share of its half's peak. Integer multiply-add runs on the heavy half alone, so code that does only that reads 50% while the heavy half is full. If back-to-back integer and logic instructions also count on the heavy half, as they did on GB205, this mean counts them at half weight. The FMA heavy and FMA lite diagnostics show each half."
+      },
+      {
+        "key": "int_logic",
+        "name": "Int/logic",
+        "class": "compute",
+        "meaning": "The pipe that runs most integer and logic instructions.",
+        "pct": 1.050968035967283,
+        "available": 1.0,
+        "recipe": {
+          "metric": "sm__inst_executed_pipe_alu_realtime.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "load_store",
+        "name": "Load/store",
+        "class": "compute",
+        "meaning": "The pipe that issues memory instructions: loads and stores to global, local, and shared memory.",
+        "pct": 1.284266885821644,
+        "available": 1.0,
+        "recipe": {
+          "metric": "sm__inst_executed_pipe_lsu.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "l1",
+        "name": "L1",
+        "class": "memory",
+        "meaning": "The SM's L1 data cache and shared memory: the data path loads and stores move through.",
+        "pct": 1.2311981959841936,
+        "available": 1.0,
+        "recipe": {
+          "metric": "l1tex__data_pipe_lsu_wavefronts.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "l2",
+        "name": "L2",
+        "class": "memory",
+        "meaning": "The GPU's L2 cache.",
+        "pct": 2.8064686884035055,
+        "available": 1.0,
+        "recipe": {
+          "metric": "lts__t_sectors.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "dram",
+        "name": "DRAM",
+        "class": "memory",
+        "meaning": "The GPU's device memory: HBM or GDDR.",
+        "pct": 5.564188315999433,
+        "available": 1.0,
+        "recipe": {
+          "metric": "dram__bytes.sum.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "video_encode",
+        "name": "Video encode",
+        "class": "engine",
+        "meaning": "The fixed-function video encoder.",
+        "pct": 0.0,
+        "available": 1.0,
+        "recipe": {
+          "device": {
+            "tool": "nvml",
+            "field": "encoder_utilization"
+          }
+        },
+        "note": null
+      },
+      {
+        "key": "video_decode",
+        "name": "Video decode",
+        "class": "engine",
+        "meaning": "The fixed-function video decoder.",
+        "pct": 0.0,
+        "available": 1.0,
+        "recipe": {
+          "device": {
+            "tool": "nvml",
+            "field": "decoder_utilization"
+          }
+        },
+        "note": null
+      }
+    ],
+    "diagnostics": [
+      {
+        "key": "sm_active",
+        "name": "SM active",
+        "pct": 6.366555585498517,
+        "recipe": {
+          "metric": "sm__cycles_active.avg.pct_of_peak_sustained_elapsed"
+        },
+        "definition": "Share of elapsed cycles an SM had at least one warp active, averaged over SMs. Not part of DIE-Util."
+      },
+      {
+        "key": "occupancy",
+        "name": "Occupancy",
+        "pct": 3.1720475958677787,
+        "recipe": {
+          "metric": "sm__warps_active_realtime.avg.pct_of_peak_sustained_elapsed"
+        },
+        "definition": "Active warps as a share of the most an SM can hold, averaged over SMs. Not part of DIE-Util."
+      },
+      {
+        "key": "fma_heavy",
+        "name": "FMA heavy",
+        "pct": 0.7973732667382112,
+        "recipe": {
+          "metric": "sm__inst_executed_pipe_fmaheavy_realtime.avg.pct_of_peak_sustained_elapsed"
+        },
+        "definition": "Instructions issued to the FMA pipe's heavy half, which runs FP32, fp16, and integer multiply-add, as a share of its peak. On GB205 it also counted back-to-back integer and logic instructions. Not part of DIE-Util."
+      },
+      {
+        "key": "fma_lite",
+        "name": "FMA lite",
+        "pct": 0.30951532519623093,
+        "recipe": {
+          "metric": "sm__inst_executed_pipe_fmalite_realtime.avg.pct_of_peak_sustained_elapsed"
+        },
+        "definition": "Instructions issued to the FMA pipe's lite half, which runs FP32 and fp16, as a share of its peak. Not part of DIE-Util."
+      },
+      {
+        "key": "dram_throughput",
+        "name": "DRAM throughput",
+        "pct": 5.564188315999433,
+        "recipe": {
+          "metric": "dram__throughput.avg.pct_of_peak_sustained_elapsed"
+        },
+        "definition": "The higher of DRAM active cycles and bytes moved, each as a share of peak: how busy DRAM is, rather than the bytes it moved. Not part of DIE-Util."
+      }
+    ],
+    "rates": [
+      {
+        "unit": "dram",
+        "quantity": "bytes",
+        "per_s": 40560778807.32446
+      }
+    ]
+  },
+  "notes": [
+    "28 chip samples were dropped at drain boundaries, one per drain: the first sample after a counter drain reads unreliably"
+  ]
+}
