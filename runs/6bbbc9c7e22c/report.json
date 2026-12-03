@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "diescope": {
+    "version": "0.5.0"
+  },
+  "created_unix_s": 1796176912,
+  "command": [
+    "…/llama-bench",
+    "-m",
+    "…/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "-ngl",
+    "99",
+    "-sm",
+    "none",
+    "-p",
+    "0",
+    "-n",
+    "128",
+    "-r",
+    "18"
+  ],
+  "exit_code": 0,
+  "killed_by_signal": null,
+  "stopped_by_signal": null,
+  "elapsed_s": 28.309688407,
+  "gpu": {
+    "index": 0,
+    "name": "Quadro RTX 6000",
+    "pci_bus_id": "00000000:06:00.0",
+    "driver": "580.105.08",
+    "architecture": "Turing",
+    "compute_capability": "7.5",
+    "chip": "TU102",
+    "unit_table": "Turing"
+  },
+  "measurement": {
+    "chip_source": "cupti-pm",
+    "interval_ms": 10,
+    "interval_ms_measured": 12.457315,
+    "gpu_util_source": "nvml-samples",
+    "gpu_util_note": null
+  },
+  "results": {
+    "die_util_algorithm": "max-compute-memory",
+    "gpu_util_pct": 92.51150983521576,
+    "gpu_util_coverage": 1.0,
+    "die_util_pct": 68.24568142496011,
+    "compute_util_pct": 27.501171267279634,
+    "memory_util_pct": 68.24568142496011,
+    "engine_util_pct": 0.0,
+    "limiting_unit": "DRAM",
+    "limiting_class": "memory",
+    "gap_points": 24.26582841025565,
+    "chip_coverage": 0.9881887541045022,
+    "units": [
+      {
+        "key": "tensor",
+        "name": "Tensor+FP16",
+        "class": "compute",
+        "meaning": "The unit that runs matrix multiply-accumulate instructions: the Tensor Cores.",
+        "pct": 1.9998018919176652,
+        "available": 1.0,
+        "recipe": {
+          "metric": "sm__pipe_shared_cycles_active_realtime.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": "Tensor+FP16 is the pipe tensor cores share with fp16 math, so it reads higher than tensor work alone whenever fp16 math runs. On Ampere and later, fp16 math counts as FP32 instead. Turing's tensor-only counter takes two passes alone and three with the rest."
+      },
+      {
+        "key": "fp32",
+        "name": "FP32",
+        "class": "compute",
+        "meaning": "The pipe that runs 32-bit floating-point math. A unit's note says what else shares it.",
+        "pct": 17.06076715712794,
+        "available": 1.0,
+        "recipe": {
+          "metric": "sm__inst_executed_pipe_fma_realtime.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": "FP32 is FMA pipe instructions issued, not cycles active: the cycles counter doesn't fit one pass with the rest. The FMA pipe also runs integer multiply."
+      },
+      {
+        "key": "int_logic",
+        "name": "Int/logic",
+        "class": "compute",
+        "meaning": "The pipe that runs most integer and logic instructions.",
+        "pct": 22.362532261388303,
+        "available": 1.0,
+        "recipe": {
+          "metric": "sm__inst_executed_pipe_alu_realtime.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "load_store",
+        "name": "Load/store",
+        "class": "compute",
+        "meaning": "The pipe that issues memory instructions: loads and stores to global, local, and shared memory.",
+        "pct": 27.501168651888353,
+        "available": 1.0,
+        "recipe": {
+          "metric": "sm__inst_executed_pipe_lsu.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "l1",
+        "name": "L1",
+        "class": "memory",
+        "meaning": "The SM's L1 data cache and shared memory: the data path loads and stores move through.",
+        "pct": 39.12976851282501,
+        "available": 1.0,
+        "recipe": {
+          "metric": "l1tex__data_pipe_lsu_wavefronts.avg.pct_of_peak_sustained_elapsed",
+          "times": 2.0
+        },
+        "note": "L1: the LSU data pipe's wavefronts, doubled. Turing's L1 returns half the bytes a cycle the counter's peak assumes, so the counter tops out at 50%, and twice it is the share of what L1 can move."
+      },
+      {
+        "key": "l2",
+        "name": "L2",
+        "class": "memory",
+        "meaning": "The GPU's L2 cache.",
+        "pct": 16.330242269610512,
+        "available": 1.0,
+        "recipe": {
+          "metric": "lts__t_sectors.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "dram",
+        "name": "DRAM",
+        "class": "memory",
+        "meaning": "The GPU's device memory: HBM or GDDR.",
+        "pct": 68.24557430901143,
+        "available": 1.0,
+        "recipe": {
+          "bytes_over_peak": {
+            "read": "dram__bytes_read.sum",
+            "write": "dram__bytes_write.sum",
+            "peak": "memory bus width x highest memory clock x 2"
+          }
+        },
+        "note": "DRAM: bytes read plus bytes written as a share of the peak memory bandwidth, worked out from NVML's memory bus width and highest memory clock. Turing's counter that gives a percent of peak doesn't fit one pass with the rest."
+      },
+      {
+        "key": "video_encode",
+        "name": "Video encode",
+        "class": "engine",
+        "meaning": "The fixed-function video encoder.",
+        "pct": 0.0,
+        "available": 1.0,
+        "recipe": {
+          "device": {
+            "tool": "nvml",
+            "field": "encoder_utilization"
+          }
+        },
+        "note": null
+      },
+      {
+        "key": "video_decode",
+        "name": "Video decode",
+        "class": "engine",
+        "meaning": "The fixed-function video decoder.",
+        "pct": 0.0,
+        "available": 1.0,
+        "recipe": {
+          "device": {
+            "tool": "nvml",
+            "field": "decoder_utilization"
+          }
+        },
+        "note": null
+      }
+    ],
+    "diagnostics": [
+      {
+        "key": "sm_active",
+        "name": "SM active",
+        "pct": 79.75959306447685,
+        "recipe": {
+          "metric": "sm__cycles_active.avg.pct_of_peak_sustained_elapsed"
+        },
+        "definition": "Share of elapsed cycles an SM had at least one warp active, averaged over SMs. Not part of DIE-Util."
+      },
+      {
+        "key": "occupancy",
+        "name": "Occupancy",
+        "pct": 72.8028542155944,
+        "recipe": {
+          "metric": "sm__warps_active_realtime.avg.pct_of_peak_sustained_elapsed"
+        },
+        "definition": "Active warps as a share of the most an SM can hold, averaged over SMs. Not part of DIE-Util."
+      }
+    ],
+    "rates": []
+  },
+  "notes": [
+    "26 chip samples were dropped at drain boundaries, one per drain: the first sample after a counter drain reads unreliably",
+    "CUPTI samples on the GPU's sys clock on this chip, because Turing and GA100 can't sample on a timer. It samples every 20000000 sys clocks, about 10 ms if the sys clock runs at the assumed 2 GHz. Each sample's length comes from its own timestamps."
+  ]
+}
