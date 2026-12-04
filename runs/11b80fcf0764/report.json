@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "diescope": {
+    "version": "0.5.0"
+  },
+  "created_unix_s": 1796406947,
+  "command": [
+    "…/llama-bench",
+    "-m",
+    "…/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "-ngl",
+    "99",
+    "-sm",
+    "none",
+    "-p",
+    "0",
+    "-n",
+    "128",
+    "-r",
+    "18"
+  ],
+  "exit_code": 0,
+  "killed_by_signal": null,
+  "stopped_by_signal": null,
+  "elapsed_s": 15.209742594,
+  "gpu": {
+    "index": 0,
+    "name": "NVIDIA A100-SXM4-80GB",
+    "pci_bus_id": "00000000:01:00.0",
+    "driver": "595.91.07",
+    "architecture": "Ampere",
+    "compute_capability": "8.0",
+    "chip": "GA100",
+    "unit_table": "Ampere GA100"
+  },
+  "measurement": {
+    "chip_source": "cupti-pm",
+    "interval_ms": 10,
+    "interval_ms_measured": 14.548809,
+    "gpu_util_source": "nvml-samples",
+    "gpu_util_note": null
+  },
+  "results": {
+    "die_util_algorithm": "max-compute-memory",
+    "gpu_util_pct": 91.70252063819332,
+    "gpu_util_coverage": 1.0,
+    "die_util_pct": 34.47102734875068,
+    "compute_util_pct": 34.43946107353765,
+    "memory_util_pct": 32.759300066009764,
+    "engine_util_pct": 0.0,
+    "limiting_unit": "Int/logic",
+    "limiting_class": "compute",
+    "gap_points": 57.23149328944264,
+    "chip_coverage": 0.9856662555823922,
+    "units": [
+      {
+        "key": "tensor",
+        "name": "Tensor",
+        "class": "compute",
+        "meaning": "The unit that runs matrix multiply-accumulate instructions: the Tensor Cores.",
+        "pct": 0.4004616061596517,
+        "available": 1.0,
+        "recipe": {
+          "metric": "sm__pipe_tensor_cycles_active_realtime.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "fp32",
+        "name": "FP32",
+        "class": "compute",
+        "meaning": "The pipe that runs 32-bit floating-point math. A unit's note says what else shares it.",
+        "pct": 26.158958601543013,
+        "available": 1.0,
+        "recipe": {
+          "metric": "sm__inst_executed_pipe_fma_realtime.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": "FP32: instructions issued to the FMA pipe, as a share of its peak. GA100's FMA pipe isn't split into heavy and lite halves, so there are no FMA heavy and FMA lite diagnostics."
+      },
+      {
+        "key": "int_logic",
+        "name": "Int/logic",
+        "class": "compute",
+        "meaning": "The pipe that runs most integer and logic instructions.",
+        "pct": 34.43946107353765,
+        "available": 1.0,
+        "recipe": {
+          "metric": "sm__inst_executed_pipe_alu_realtime.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "load_store",
+        "name": "Load/store",
+        "class": "compute",
+        "meaning": "The pipe that issues memory instructions: loads and stores to global, local, and shared memory.",
+        "pct": 20.79455730594166,
+        "available": 1.0,
+        "recipe": {
+          "metric": "sm__inst_executed_pipe_lsu.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "l1",
+        "name": "L1",
+        "class": "memory",
+        "meaning": "The SM's L1 data cache and shared memory: the data path loads and stores move through.",
+        "pct": 26.733127381625966,
+        "available": 1.0,
+        "recipe": {
+          "metric": "l1tex__data_pipe_lsu_wavefronts.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "l2",
+        "name": "L2",
+        "class": "memory",
+        "meaning": "The GPU's L2 cache.",
+        "pct": 13.528454190630512,
+        "available": 1.0,
+        "recipe": {
+          "metric": "lts__t_sectors.avg.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "dram",
+        "name": "DRAM",
+        "class": "memory",
+        "meaning": "The GPU's device memory: HBM or GDDR.",
+        "pct": 32.75918863323766,
+        "available": 1.0,
+        "recipe": {
+          "metric": "dram__bytes.sum.pct_of_peak_sustained_elapsed"
+        },
+        "note": null
+      },
+      {
+        "key": "video_encode",
+        "name": "Video encode",
+        "class": "engine",
+        "meaning": "The fixed-function video encoder.",
+        "pct": 0.0,
+        "available": 1.0,
+        "recipe": {
+          "device": {
+            "tool": "nvml",
+            "field": "encoder_utilization"
+          }
+        },
+        "note": null
+      },
+      {
+        "key": "video_decode",
+        "name": "Video decode",
+        "class": "engine",
+        "meaning": "The fixed-function video decoder.",
+        "pct": 0.0,
+        "available": 1.0,
+        "recipe": {
+          "device": {
+            "tool": "nvml",
+            "field": "decoder_utilization"
+          }
+        },
+        "note": null
+      }
+    ],
+    "diagnostics": [
+      {
+        "key": "sm_active",
+        "name": "SM active",
+        "pct": 70.19941662393761,
+        "recipe": {
+          "metric": "sm__cycles_active.avg.pct_of_peak_sustained_elapsed"
+        },
+        "definition": "Share of elapsed cycles an SM had at least one warp active, averaged over SMs. Not part of DIE-Util."
+      },
+      {
+        "key": "occupancy",
+        "name": "Occupancy",
+        "pct": 37.59135995674613,
+        "recipe": {
+          "metric": "sm__warps_active_realtime.avg.pct_of_peak_sustained_elapsed"
+        },
+        "definition": "Active warps as a share of the most an SM can hold, averaged over SMs. Not part of DIE-Util."
+      },
+      {
+        "key": "dram_throughput",
+        "name": "DRAM throughput",
+        "pct": 32.75918863323766,
+        "recipe": {
+          "metric": "dram__throughput.avg.pct_of_peak_sustained_elapsed"
+        },
+        "definition": "The higher of DRAM active cycles and bytes moved, each as a share of peak: how busy DRAM is, rather than the bytes it moved. Not part of DIE-Util."
+      },
+      {
+        "key": "nvlink_receive",
+        "name": "NVLink receive",
+        "pct": null,
+        "recipe": {
+          "metric": "nvlrx__bytes.sum.pct_of_peak_sustained_elapsed"
+        },
+        "definition": "Bytes received over NVLink, as a share of peak. Not part of DIE-Util."
+      },
+      {
+        "key": "nvlink_transmit",
+        "name": "NVLink transmit",
+        "pct": null,
+        "recipe": {
+          "metric": "nvltx__bytes.sum.pct_of_peak_sustained_elapsed"
+        },
+        "definition": "Bytes sent over NVLink, as a share of peak. Not part of DIE-Util."
+      },
+      {
+        "key": "pcie_throughput",
+        "name": "PCIe throughput",
+        "pct": 1.6364832854825988,
+        "recipe": {
+          "metric": "pcie__throughput.avg.pct_of_peak_sustained_elapsed"
+        },
+        "definition": "PCIe throughput, as a share of peak. Not part of DIE-Util."
+      }
+    ],
+    "rates": [
+      {
+        "unit": "dram",
+        "quantity": "bytes",
+        "per_s": 667965100971.0502
+      }
+    ]
+  },
+  "notes": [
+    "14 chip samples were dropped at drain boundaries, one per drain: the first sample after a counter drain reads unreliably",
+    "CUPTI samples on the GPU's sys clock on this chip, because Turing and GA100 can't sample on a timer. It samples every 20000000 sys clocks, about 10 ms if the sys clock runs at the assumed 2 GHz. Each sample's length comes from its own timestamps.",
+    "NVLink receive, NVLink transmit were refused by this device's counter availability, so those diagnostics are blank"
+  ]
+}
