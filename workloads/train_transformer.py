@@ -15,7 +15,7 @@ from torch import nn
 
 seconds = float(sys.argv[1])
 torch.manual_seed(0)
-dev = "cuda"
+dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 
 VOCAB, WIDTH, HEADS, LAYERS, SEQ, BATCH = 50257, 768, 12, 12, 1024, 4
 
@@ -67,4 +67,4 @@ def step():
 t0 = time.monotonic()
 while time.monotonic() - t0 < seconds:
     step()
-torch.cuda.synchronize()
+getattr(torch, dev).synchronize()
