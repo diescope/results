@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "diescope": {
+    "version": "0.6.0"
+  },
+  "created_unix_s": 1797786403,
+  "command": [
+    "llama-bench",
+    "-m",
+    "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "-ngl",
+    "99",
+    "-sm",
+    "none",
+    "-p",
+    "512",
+    "-n",
+    "0",
+    "-r",
+    "185"
+  ],
+  "exit_code": 0,
+  "killed_by_signal": null,
+  "stopped_by_signal": null,
+  "elapsed_s": 130.361708,
+  "gpu": {
+    "index": 0,
+    "name": "Apple M4 Max (40-core GPU)",
+    "pci_bus_id": "",
+    "driver": "macOS 27.2.1",
+    "architecture": "G16X",
+    "compute_capability": null,
+    "chip": "Apple M4 Max",
+    "unit_table": null
+  },
+  "measurement": {
+    "chip_source": "xctrace (experimental, captured window)",
+    "chip_counters": true,
+    "interval_ms": 10,
+    "interval_ms_measured": null,
+    "gpu_util_source": "ioreport-gpuph",
+    "gpu_util_note": null
+  },
+  "results": {
+    "die_util_algorithm": "max-compute-memory",
+    "gpu_util_pct": 99.406454633592,
+    "gpu_util_coverage": 0.9999979256521739,
+    "die_util_pct": 80.30319438096201,
+    "compute_util_pct": 80.30319438096201,
+    "memory_util_pct": 11.57256484987181,
+    "engine_util_pct": null,
+    "limiting_unit": "FP32",
+    "limiting_class": "compute",
+    "gap_points": 19.103260252629994,
+    "chip_coverage": 0.035286435492238255,
+    "units": [
+      {
+        "key": "fp32",
+        "name": "FP32",
+        "class": "compute",
+        "meaning": "The pipe that runs 32-bit floating-point math. A unit's note says what else shares it.",
+        "pct": 80.30319438096201,
+        "available": 1.0,
+        "recipe": {
+          "metric": "F32 Utilization"
+        },
+        "note": "FP32: Instruments' F32 Utilization. Percent of the peak at the live GPU clock, weighted by the GPU's powered-time share. FP16 isn't counted on this chip. Where the chip has F16 Utilization, it is a diagnostic."
+      },
+      {
+        "key": "external_memory",
+        "name": "External memory",
+        "class": "memory",
+        "meaning": "The GPU's reads and writes to memory outside the GPU, potentially device memory: Apple GPUs. It can include cache traffic on work that fits the cache.",
+        "pct": 11.57256484987181,
+        "available": 1.0,
+        "recipe": {
+          "gib_per_sec_over_peak": {
+            "counter": "GPU Bandwidth",
+            "peak_gbs": 546.0,
+            "gb_per_gib": 1.073741824
+          }
+        },
+        "note": "GPU Bandwidth, converted from GiB/s to GB/s, divided by 546 GB/s and weighted by the GPU's powered-time share."
+      }
+    ],
+    "diagnostics": [
+      {
+        "key": "fp16",
+        "name": "FP16",
+        "pct": 0.12659176988679555,
+        "recipe": {
+          "metric": "F16 Utilization"
+        },
+        "definition": "Instruments' F16 Utilization, weighted as FP32 is. Not yet checked on known work, so not part of DIE-Util."
+      },
+      {
+        "key": "integer_and_conditional",
+        "name": "Integer and conditional",
+        "pct": 10.866342514863929,
+        "recipe": {
+          "metric": "Integer and Conditional Utilization"
+        },
+        "definition": "Instruments' Integer and Conditional Utilization, weighted as FP32 is. Not yet checked on known work, so not part of DIE-Util."
+      },
+      {
+        "key": "integer_and_complex",
+        "name": "Integer and complex",
+        "pct": 12.22806643293021,
+        "recipe": {
+          "metric": "Integer and Complex Utilization"
+        },
+        "definition": "Instruments' Integer and Complex Utilization, weighted as FP32 is. Not yet checked on known work, so not part of DIE-Util."
+      },
+      {
+        "key": "l1_busy",
+        "name": "L1 busy",
+        "pct": 17.278400667721485,
+        "recipe": {
+          "metric": "L1 Cache Utilization"
+        },
+        "definition": "Instruments' L1 Cache Utilization. Counter meaning unverified. Not yet checked on known work. Excluded from DIE-Util."
+      },
+      {
+        "key": "alu",
+        "name": "ALU",
+        "pct": 48.705080941417215,
+        "recipe": {
+          "metric": "ALU Utilization"
+        },
+        "definition": "Instruments' ALU Utilization: all ALU work together. Not part of DIE-Util."
+      },
+      {
+        "key": "last_level_cache_busy",
+        "name": "Last level cache busy",
+        "pct": 97.92055299195916,
+        "recipe": {
+          "metric": "Last Level Cache Utilization"
+        },
+        "definition": "Instruments' Last Level Cache Utilization: busy time, not throughput. Not part of DIE-Util."
+      },
+      {
+        "key": "mmu_busy",
+        "name": "MMU busy",
+        "pct": 18.80806118331172,
+        "recipe": {
+          "metric": "MMU Utilization"
+        },
+        "definition": "Instruments' MMU Utilization: busy time, not throughput. Not part of DIE-Util."
+      },
+      {
+        "key": "fp32_limiter",
+        "name": "FP32 limiter",
+        "pct": 89.46672938099667,
+        "recipe": {
+          "metric": "F32 Limiter"
+        },
+        "definition": "Instruments' F32 Limiter: FP32 work attempted, as a percent of the peak, weighted as FP32 is. Not part of DIE-Util."
+      },
+      {
+        "key": "fp16_limiter",
+        "name": "FP16 limiter",
+        "pct": 0.14535694192082826,
+        "recipe": {
+          "metric": "F16 Limiter"
+        },
+        "definition": "Instruments' F16 Limiter: FP16 work attempted, as a percent of the peak, weighted as FP32 is. Not part of DIE-Util."
+      },
+      {
+        "key": "integer_and_conditional_limiter",
+        "name": "Integer and conditional limiter",
+        "pct": 12.9166677790419,
+        "recipe": {
+          "metric": "Integer and Conditional Limiter"
+        },
+        "definition": "Instruments' Integer and Conditional Limiter: work attempted, as a percent of the peak, weighted as FP32 is. Not part of DIE-Util."
+      },
+      {
+        "key": "integer_and_complex_limiter",
+        "name": "Integer and complex limiter",
+        "pct": 14.590664944924395,
+        "recipe": {
+          "metric": "Integer and Complex Limiter"
+        },
+        "definition": "Instruments' Integer and Complex Limiter: work attempted, as a percent of the peak, weighted as FP32 is. Not part of DIE-Util."
+      },
+      {
+        "key": "l1_limiter",
+        "name": "L1 limiter",
+        "pct": 17.27862264869789,
+        "recipe": {
+          "metric": "L1 Cache Limiter"
+        },
+        "definition": "Instruments' L1 Cache Limiter: work attempted, as a percent of the peak, weighted as FP32 is. Not part of DIE-Util."
+      },
+      {
+        "key": "last_level_cache_limiter",
+        "name": "Last level cache limiter",
+        "pct": 98.04162984537251,
+        "recipe": {
+          "metric": "Last Level Cache Limiter"
+        },
+        "definition": "Instruments' Last Level Cache Limiter: work attempted, as a percent of the peak, weighted as FP32 is. Not part of DIE-Util."
+      },
+      {
+        "key": "mmu_limiter",
+        "name": "MMU limiter",
+        "pct": 19.129659058705652,
+        "recipe": {
+          "metric": "MMU Limiter"
+        },
+        "definition": "Instruments' MMU Limiter: work attempted, as a percent of the peak, weighted as FP32 is. Not part of DIE-Util."
+      },
+      {
+        "key": "gpu_powered",
+        "name": "GPU powered",
+        "pct": 99.45148209309576,
+        "recipe": {
+          "metric": "IOReport GPUPH"
+        },
+        "definition": "Share of the time the GPU was in a powered P-state (IOReport GPUPH), which each unit and counter diagnostic is weighted by. Not part of DIE-Util."
+      }
+    ],
+    "rates": []
+  },
+  "notes": [
+    "xctrace save: at capture limit, before the run ended; counters read from: export",
+    "Chip counters: xctrace capture, experimental, undocumented counter path; window: 0.3 to 4.9 s after the counters started; capture limit: 5 s",
+    "Capture bins left out: 4 of 100 ms; outside the run: 2; unusable sample: 0; cut by signal: 0; counter from fewer ring buffers than the chip has: 0; counter under 95% of its rows: 2; IOReport missing: 0; counter missing: 0; counter with no mean: 0; counter mean not finite: 0; no sample emitted: 0",
+    "Capture start: requested 0 s; actual -0.0 s; capture limit: 5 s; IOReport pause: 1.9 s"
+  ]
+}
