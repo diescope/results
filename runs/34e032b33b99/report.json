@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "diescope": {
+    "version": "0.6.0"
+  },
+  "created_unix_s": 1797776719,
+  "command": [
+    "…/python",
+    "train_transformer.py",
+    "30"
+  ],
+  "exit_code": 0,
+  "killed_by_signal": null,
+  "stopped_by_signal": null,
+  "elapsed_s": 33.052317,
+  "gpu": {
+    "index": 0,
+    "name": "Apple M1 Ultra (48-core GPU)",
+    "pci_bus_id": "",
+    "driver": "macOS 27.2.1",
+    "architecture": "G13X",
+    "compute_capability": null,
+    "chip": "Apple M1 Ultra",
+    "unit_table": null
+  },
+  "measurement": {
+    "chip_source": "xctrace (experimental, captured window)",
+    "chip_counters": true,
+    "interval_ms": 10,
+    "interval_ms_measured": null,
+    "gpu_util_source": "ioreport-gpuph",
+    "gpu_util_note": null
+  },
+  "results": {
+    "die_util_algorithm": "max-compute-memory",
+    "gpu_util_pct": 99.7296440857757,
+    "gpu_util_coverage": 0.9999995062962963,
+    "die_util_pct": 31.916476958402423,
+    "compute_util_pct": 27.50833471356557,
+    "memory_util_pct": 29.078148767570795,
+    "engine_util_pct": null,
+    "limiting_unit": "External memory",
+    "limiting_class": "memory",
+    "gap_points": 67.81316712737328,
+    "chip_coverage": 0.08168867556244241,
+    "units": [
+      {
+        "key": "fp32_fp16",
+        "name": "FP32+FP16",
+        "class": "compute",
+        "meaning": "32-bit and 16-bit floating-point math counted as one unit.",
+        "pct": 27.50833471356557,
+        "available": 1.0,
+        "recipe": {
+          "sum_of": [
+            "F32 Utilization",
+            "F16 Utilization"
+          ]
+        },
+        "note": "FP32+FP16 is F32 Utilization plus F16 Utilization. Percent of the peak at the live GPU clock, weighted by the GPU's powered-time share."
+      },
+      {
+        "key": "external_memory",
+        "name": "External memory",
+        "class": "memory",
+        "meaning": "The GPU's reads and writes to memory outside the GPU, potentially device memory: Apple GPUs. It can include cache traffic on work that fits the cache.",
+        "pct": 29.078148767570795,
+        "available": 1.0,
+        "recipe": {
+          "gib_per_sec_over_peak": {
+            "counter": "GPU Read Bandwidth",
+            "peak_gbs": 800.0,
+            "gb_per_gib": 1.073741824,
+            "plus": "GPU Write Bandwidth"
+          }
+        },
+        "note": "GPU Read Bandwidth plus GPU Write Bandwidth, converted from GiB/s to GB/s, divided by 800 GB/s and weighted by the GPU's powered-time share."
+      }
+    ],
+    "diagnostics": [
+      {
+        "key": "fp32",
+        "name": "FP32",
+        "pct": 27.50833471356557,
+        "recipe": {
+          "metric": "F32 Utilization"
+        },
+        "definition": "Instruments' F32 Utilization. Percent of the peak at the live GPU clock, weighted by the GPU's powered-time share. The FP32 part of FP32+FP16, shown beside it, never a unit of its own."
+      },
+      {
+        "key": "fp16",
+        "name": "FP16",
+        "pct": 0.0,
+        "recipe": {
+          "metric": "F16 Utilization"
+        },
+        "definition": "Instruments' F16 Utilization, weighted as FP32 is. The FP16 part of FP32+FP16, shown beside it, never a unit of its own."
+      },
+      {
+        "key": "alu",
+        "name": "ALU",
+        "pct": 61.683790021140894,
+        "recipe": {
+          "metric": "ALU Utilization"
+        },
+        "definition": "Instruments' ALU Utilization: all ALU work together. Not part of DIE-Util."
+      },
+      {
+        "key": "buffer_load",
+        "name": "Buffer load",
+        "pct": 3.3583010375766027,
+        "recipe": {
+          "metric": "Buffer Load Utilization"
+        },
+        "definition": "Instruments' Buffer Load Utilization. Not yet checked on known work, so not part of DIE-Util."
+      },
+      {
+        "key": "buffer_store",
+        "name": "Buffer store",
+        "pct": 2.189335066122888,
+        "recipe": {
+          "metric": "Buffer Store Utilization"
+        },
+        "definition": "Instruments' Buffer Store Utilization. Not yet checked on known work, so not part of DIE-Util."
+      },
+      {
+        "key": "threadgroup_load",
+        "name": "Threadgroup load",
+        "pct": 13.192317353633014,
+        "recipe": {
+          "metric": "Threadgroup/Imageblock Load Utilization"
+        },
+        "definition": "Instruments' Threadgroup/Imageblock Load Utilization. Not yet checked on known work, so not part of DIE-Util."
+      },
+      {
+        "key": "threadgroup_store",
+        "name": "Threadgroup store",
+        "pct": 0.7305130028265455,
+        "recipe": {
+          "metric": "Threadgroup/Imageblock Store Utilization"
+        },
+        "definition": "Instruments' Threadgroup/Imageblock Store Utilization. Not yet checked on known work, so not part of DIE-Util."
+      },
+      {
+        "key": "last_level_cache_busy",
+        "name": "Last level cache busy",
+        "pct": 16.743194283696056,
+        "recipe": {
+          "metric": "GPU Last Level Cache Utilization"
+        },
+        "definition": "Instruments' GPU Last Level Cache Utilization: busy time, not throughput. Not part of DIE-Util."
+      },
+      {
+        "key": "mmu_busy",
+        "name": "MMU busy",
+        "pct": 8.163077133742584,
+        "recipe": {
+          "metric": "MMU Utilization"
+        },
+        "definition": "Instruments' MMU Utilization: busy time, not throughput. Not part of DIE-Util."
+      },
+      {
+        "key": "gpu_powered",
+        "name": "GPU powered",
+        "pct": 99.70074212955846,
+        "recipe": {
+          "metric": "IOReport GPUPH"
+        },
+        "definition": "Share of the time the GPU was in a powered P-state (IOReport GPUPH), which each unit and counter diagnostic is weighted by. Not part of DIE-Util."
+      }
+    ],
+    "rates": []
+  },
+  "notes": [
+    "xctrace save: at capture limit, before the run ended; counters read from: export",
+    "Chip counters: xctrace capture, experimental, undocumented counter path; window: 2.0 to 7.9 s after the counters started; capture limit: 5 s",
+    "Capture bins left out: 6 of 100 ms; outside the run: 0; unusable sample: 0; cut by signal: 0; counter from fewer ring buffers than the chip has: 0; counter under 95% of its rows: 6; IOReport missing: 0; counter missing: 0; counter with no mean: 0; counter mean not finite: 0; no sample emitted: 0",
+    "Capture start: requested 0 s; actual -0.0 s; capture limit: 5 s; IOReport pause: 2.7 s"
+  ]
+}
