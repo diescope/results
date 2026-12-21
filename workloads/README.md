@@ -4,7 +4,7 @@ The programs behind runs whose command names them, pinned so a run on another GP
 
 ## Training
 
-Python 3.12 with `torch==2.14.1+cu130`, `torchvision==0.29.1+cu130` and `numpy==2.5.2`, from `https://download.pytorch.org/whl/cu130`. From this folder:
+Python 3.12 with `torch==2.14.1+cu130`, `torchvision==0.29.1+cu130` and `numpy==2.5.2`, from `https://download.pytorch.org/whl/cu130`. On a Mac, `torch==2.14.1` and `torchvision==0.29.1` from PyPI, on MPS. From this folder:
 
 - `diescope run --report out -- python train_cnn.py 30`
 - `diescope run --report out -- python train_transformer.py 30`
