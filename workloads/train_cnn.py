@@ -16,7 +16,7 @@ import torchvision
 seconds = float(sys.argv[1])
 torch.manual_seed(0)
 torch.backends.cudnn.benchmark = True
-dev = "cuda"
+dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 
 model = torchvision.models.resnet50().to(dev).to(memory_format=torch.channels_last)
 opt = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
@@ -37,4 +37,4 @@ def step():
 t0 = time.monotonic()
 while time.monotonic() - t0 < seconds:
     step()
-torch.cuda.synchronize()
+getattr(torch, dev).synchronize()
