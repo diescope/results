@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "diescope": {
+    "version": "0.6.2"
+  },
+  "created_unix_s": 1798068988,
+  "command": [
+    "llama-bench",
+    "-m",
+    "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "-ngl",
+    "99",
+    "-sm",
+    "none",
+    "-p",
+    "512",
+    "-n",
+    "0",
+    "-r",
+    "185"
+  ],
+  "exit_code": 0,
+  "killed_by_signal": null,
+  "stopped_by_signal": null,
+  "elapsed_s": 8.831789902,
+  "gpu": {
+    "index": 0,
+    "name": "AMD Instinct MI325X",
+    "pci_bus_id": "0000:83:00.0",
+    "driver": "7.2.3.31700000",
+    "architecture": "gfx942",
+    "compute_capability": null,
+    "chip": "gfx942",
+    "unit_table": "gfx942"
+  },
+  "measurement": {
+    "chip_source": "rocprofiler-device",
+    "chip_counters": true,
+    "interval_ms": 10,
+    "interval_ms_measured": null,
+    "gpu_util_source": "amdsmi-polls",
+    "gpu_util_note": "polled; amd-smi gives a running average with no timestamps, so it's polled"
+  },
+  "results": {
+    "die_util_algorithm": "max-compute-memory",
+    "gpu_util_pct": 88.92735705950741,
+    "gpu_util_coverage": 1.0,
+    "die_util_pct": 23.422788619397473,
+    "compute_util_pct": 23.36211984756994,
+    "memory_util_pct": 17.275915177803565,
+    "engine_util_pct": null,
+    "limiting_unit": "Vector (FP32, int)",
+    "limiting_class": "compute",
+    "gap_points": 65.50456844010995,
+    "chip_coverage": 0.9997425845694671,
+    "units": [
+      {
+        "key": "tensor",
+        "name": "Matrix",
+        "class": "compute",
+        "meaning": "The unit that runs matrix multiply-accumulate instructions: the MFMA matrix cores.",
+        "pct": 6.826970626522296,
+        "available": 1.0,
+        "recipe": null,
+        "note": "Matrix: MFMA busy cycles, over 4 a CU a clock (one per SIMD)."
+      },
+      {
+        "key": "fp32",
+        "name": "Vector (FP32, int)",
+        "class": "compute",
+        "meaning": "The pipe that runs 32-bit floating-point math. A unit's note says what else shares it.",
+        "pct": 23.36211984756994,
+        "available": 1.0,
+        "recipe": null,
+        "note": "Vector (FP32, int): every vector ALU instruction, float and integer, over 1.63 a CU a clock, the rate scalar FP32 FMA issued on known work. Each instruction counts once against that rate, so a packed FMA, which does two FMAs a lane, reads about 58% at its full rate. Its peak isn't confirmed yet."
+      },
+      {
+        "key": "l2",
+        "name": "L2",
+        "class": "memory",
+        "meaning": "The GPU's L2 cache.",
+        "pct": 8.03664801813244,
+        "available": 1.0,
+        "recipe": null,
+        "note": "L2: vector cache reads at 128 bytes and writes at 64, over 128 bytes a channel a clock across 128 channels. Its peak isn't confirmed yet."
+      },
+      {
+        "key": "lds",
+        "name": "LDS",
+        "class": "memory",
+        "meaning": "On-chip shared memory: LDS on AMD, shared memory on NVIDIA.",
+        "pct": 17.215240566310644,
+        "available": 1.0,
+        "recipe": null,
+        "note": "LDS: active cycles without bank conflicts, over one a CU a clock."
+      },
+      {
+        "key": "dram",
+        "name": "HBM",
+        "class": "memory",
+        "meaning": "The GPU's device memory: HBM or GDDR.",
+        "pct": 5.266720842966732,
+        "available": 1.0,
+        "recipe": null,
+        "note": "HBM: the firmware's HBM bandwidth utilization, from amd-smi."
+      }
+    ],
+    "diagnostics": [
+      {
+        "key": "gpu_busy",
+        "name": "GPU busy",
+        "pct": 91.60922507551547,
+        "recipe": null,
+        "definition": "Share of clocks the graphics engine was busy (GRBM_GUI_ACTIVE over GRBM_COUNT). Not part of DIE-Util."
+      },
+      {
+        "key": "cu_busy",
+        "name": "CU busy",
+        "pct": 72.8987893094128,
+        "recipe": null,
+        "definition": "Share of CU clocks with work on the CU (SQ_BUSY_CU_CYCLES over CUs times clocks). Not part of DIE-Util."
+      },
+      {
+        "key": "fp32_instructions",
+        "name": "FP32 instructions",
+        "pct": 10.142496277718484,
+        "recipe": null,
+        "definition": "FP32 FMA, add, and multiply instructions per CU per clock, times 100: the float part of the vector unit. Not part of DIE-Util."
+      },
+      {
+        "key": "dram_l2_to_fabric",
+        "name": "DRAM (L2 to fabric)",
+        "pct": 22.998969741750305,
+        "recipe": null,
+        "definition": "Bytes between L2 and the Infinity Fabric, from the TCC counters, as a share of HBM3E's 6 TB/s. It includes Infinity Cache hits. Not part of DIE-Util."
+      },
+      {
+        "key": "clock_vs_rated",
+        "name": "Clock vs rated",
+        "pct": 85.32843563341169,
+        "recipe": null,
+        "definition": "The live clock per XCD as a share of the rated 2,100 MHz. Not part of DIE-Util."
+      }
+    ],
+    "rates": []
+  },
+  "notes": [
+    "rocprofiler-sdk 1.4.2 device counting: cumulative reads every 10 ms, differenced; a sample's edges are each read's midpoint",
+    "Samples where a unit the CUs drive reads over 100% while the CUs are idle are dropped as glitches, and counted",
+    "HBM source: amd-smi umc_activity; layout checked: 26.2 only",
+    "amd_smi 27.2.0",
+    "rocprofiler_sdk 1.4.2"
+  ]
+}
